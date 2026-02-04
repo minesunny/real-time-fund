@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, Reorder } from 'framer-motion';
 import Announcement from "./components/Announcement";
+import AuthGate, { useAuth } from "./components/AuthGate";
 
 function PlusIcon(props) {
   return (
@@ -713,7 +714,16 @@ function GroupModal({ onClose, onConfirm }) {
   );
 }
 
-export default function HomePage() {
+export default function Page() {
+  return (
+    <AuthGate>
+      <HomePage />
+    </AuthGate>
+  );
+}
+
+function HomePage() {
+  const { onLogout } = useAuth();
   const [funds, setFunds] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -1592,6 +1602,14 @@ export default function HomePage() {
             title="设置"
           >
             <SettingsIcon width="18" height="18" />
+          </button>
+          <button
+            className="icon-button"
+            aria-label="退出登录"
+            onClick={onLogout}
+            title="退出登录"
+          >
+            <ExitIcon width="18" height="18" />
           </button>
         </div>
       </div>

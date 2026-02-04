@@ -998,3 +998,63 @@ body {
     max-width: none !important;
   }
 }
+
+/* 登录页 */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.login-field .input {
+  padding:  4px 10px;
+  font-size: 15px;
+}
+.login-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .login-card {
+    padding: 24px;
+  }
+  .login-page .input {
+    font-size: 16px;
+  }
+}
